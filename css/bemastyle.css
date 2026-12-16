@@ -2223,3 +2223,29 @@ input:focus, textarea:focus, select:focus{
 }
 
 
+
+/* Trap Door poster grid (desktop): aligned rows instead of floats,
+   so posters of different heights can't snag and leave gaps. */
+@media only screen and (min-width: 901px) {
+	.content {
+		display: grid;
+		grid-template-columns: repeat(6, 1fr);
+		align-items: start;
+	}
+	.content > .port3 {
+		float: none;
+		width: auto;
+		grid-column: span 2;
+	}
+	.content > .portL,
+	.content > .portR {
+		float: none;
+		width: auto;
+		grid-column: span 3;
+	}
+	.content > .portF {
+		float: none;
+		width: auto;
+		grid-column: 1 / -1;
+	}
+}
